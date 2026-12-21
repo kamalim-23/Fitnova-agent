@@ -104,4 +104,6 @@ const server=http.createServer(async(req,res)=>{
  }catch(e){if(!e.status){console.error("Server error:",e.message);}if(!res.headersSent)json(res,e.status||500,{error:e.status?e.message:"Something went wrong. Check the server terminal."});else res.end();}
 });
 server.on("error",e=>{if(e.code==="EADDRINUSE")console.error("Port "+PORT+" is already in use. Change PORT in .env or stop the other server.");else console.error(e.message);process.exitCode=1;});
-server.listen(PORT,"127.0.0.1",()=>console.log("FITNOVA AI running at http://127.0.0.1:"+PORT+" | OpenAI "+(aiConfigured?"configured":"not configured")));
+server.listen(PORT, "0.0.0.0", () => {
+  console.log("FITNOVA AI running on port " + PORT);
+});
