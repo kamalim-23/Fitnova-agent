@@ -1,0 +1,10 @@
+{
+  "name": "fitnova-ai",
+  "version": "2.0.0",
+  "private": true,
+  "description": "FITNOVA AI - local fitness coaching and tracking",
+  "main": "server.js",
+  "scripts": {"start": "node server.js"},
+  "engines": {"node": ">=24"},
+  "optionalDependencies": {"bcryptjs": "^2.4.3"}
+}
